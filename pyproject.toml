@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-audiopod"
+version = "0.1.0"
+description = "LangChain tools for AudioPod: transcription, stem separation, noise removal, speaker separation and text to speech"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "AudioPod AI", email = "support@audiopod.ai" }]
+requires-python = ">=3.10,<4.0"
+keywords = ["langchain", "audiopod", "audio", "transcription", "speech-to-text", "stem-separation", "noise-reduction", "text-to-speech", "ai-agents", "tools"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio",
+    "Typing :: Typed",
+]
+dependencies = [
+    "audiopod>=2.15.0",
+    "langchain-core>=1.0.0,<2.0.0",
+]
+
+[project.urls]
+Homepage = "https://go2.gg/ap-gh-home"
+Documentation = "https://go2.gg/ap-gh-py-docs"
+
+[dependency-groups]
+test = ["pytest>=8.0.0"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["langchain_audiopod"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
